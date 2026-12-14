@@ -1260,7 +1260,8 @@ boolean Profile::set_paramProfile(char *var, char *c)
 		dataProfile.TimeEnd = x;
 		return true;
 	} else if(strcmp(var, prof_fSwitchProfileNext_OnError) == 0) { if(x == 1) SETBIT1(dataProfile.flags, fSwitchProfileNext_OnError); else SETBIT0(dataProfile.flags, fSwitchProfileNext_OnError); return true;
-	} else if(strcmp(var, prof_fSwitchProfileNext_ByTime) == 0) { if(x == 1) SETBIT1(dataProfile.flags, fSwitchProfileNext_ByTime); else SETBIT0(dataProfile.flags, fSwitchProfileNext_ByTime); return true;
+	} else if(strcmp(var, prof_fSwitchProfileNext_ByTime) == 0) { if(x == 1) SETBIT1(dataProfile.flags, fSwitchProfileNext_ByTime); else { SETBIT0(dataProfile.flags, fSwitchProfileNext_ByTime); SETBIT0(dataProfile.flags, fSwitchProfileNext_ByTimeInPause); } return true;
+	} else if(strcmp(var, prof_fSwitchProfileNext_ByTimeInPause) == 0) { if(x == 1) SETBIT1(dataProfile.flags, fSwitchProfileNext_ByTimeInPause); else SETBIT0(dataProfile.flags, fSwitchProfileNext_ByTimeInPause); return true;
 	} else if(strcmp(var, prof_fSwitchProfileNext_ByTemp) == 0) { if(x == 1) SETBIT1(dataProfile.flags, fSwitchProfileNext_ByTemp); else SETBIT0(dataProfile.flags, fSwitchProfileNext_ByTemp); return true;
 	} else if(strcmp(var, prof_fSwitchProfileNext_OnBackupPower) == 0) { if(x == 1) SETBIT1(dataProfile.flags, fSwitchProfileNext_OnBackupPower); else SETBIT0(dataProfile.flags, fSwitchProfileNext_OnBackupPower); return true;
 	// параметры только чтение
@@ -1282,6 +1283,7 @@ char*   Profile::get_paramProfile(char *var, char *ret)
 	if(strcmp(var, prof_fAutoSwitchProf_mode)==0) { return _itoa(GETBIT(SaveON.flags, fAutoSwitchProf_mode), ret); }else
 	if(strcmp(var, prof_fSwitchProfileNext_OnError)==0) { return _itoa(GETBIT(dataProfile.flags, fSwitchProfileNext_OnError), ret); }else
 	if(strcmp(var, prof_fSwitchProfileNext_ByTime)==0) { return _itoa(GETBIT(dataProfile.flags, fSwitchProfileNext_ByTime), ret); }else
+	if(strcmp(var, prof_fSwitchProfileNext_ByTimeInPause)==0) { return _itoa(GETBIT(dataProfile.flags, fSwitchProfileNext_ByTimeInPause), ret); }else
 	if(strcmp(var, prof_fSwitchProfileNext_ByTemp)==0) { return _itoa(GETBIT(dataProfile.flags, fSwitchProfileNext_ByTemp), ret); }else
 	if(strcmp(var, prof_fSwitchProfileNext_OnBackupPower)==0) { return _itoa(GETBIT(dataProfile.flags, fSwitchProfileNext_OnBackupPower), ret); }else
 	if(strcmp(var, prof_TimeStart)==0) { m_snprintf(ret + m_strlen(ret), 32, "%02d:%d0", dataProfile.TimeStart / 10, dataProfile.TimeStart % 10); return ret; }else
@@ -1497,7 +1499,7 @@ uint8_t Profile::check_autoswitch_to_ProfileNext(type_dataProfile *dp) // тол
 	if(GETBIT(HP.work_flags, fHP_ProfileSetByError) || !GETBIT(HP.work_flags, fHP_ProfilesSwitchingByTT))
 		return 0;	// Профиль установлен по переключению из-за ошибки, для дальнейшей автосмены нужно ручное вмешательство
 	if(dp->ProfileNext) {
-		if(GETBIT(dp->flags, fSwitchProfileNext_ByTime)) {
+		if(GETBIT(dp->flags, fSwitchProfileNext_ByTime) && (!GETBIT(dp->flags, fSwitchProfileNext_ByTimeInPause) || HP.get_modWork() == pOFF)) {
 			uint32_t hhmm = rtcSAM3X8.get_hours() * 100 + rtcSAM3X8.get_minutes();
 			uint32_t st = dp->TimeStart * 10;
 			uint32_t end = dp->TimeEnd * 10;

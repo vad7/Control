@@ -251,6 +251,7 @@ struct type_setting_cool {
 #define fSwitchProfileNext_ByTime	3	// Переключать на ProfileNext по времени (когда не рабочее время профиля)
 #define fSwitchProfileNext_OnBackupPower 4	// Переключать на ProfileNext при резервном питании
 #define fSwitchProfileNext_ByTemp	5	// Переключать на ProfileNext по температуре HP.Option.NextProfile_Temp
+#define fSwitchProfileNext_ByTimeInPause 6 // Переключать на ProfileNext по времени только когда Компрессор/Котел не работают
 
 struct type_dataProfile               // Хранение общих данных
 {

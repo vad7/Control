@@ -7,7 +7,7 @@
 <script type='text/javascript' src='scripts.js'></script>
 <script type="text/javascript">
 window.onload = function() {
-	loadParam("get_Prof(ID),get_Prof(NAME),get_Prof(DATE),get_Prof(NOTE),get_Prof(ENABLE),get_Prof(NUM),get_Prof(PN),get_Prof(TS),get_Prof(TE),get_Prof(F2),get_Prof(F3),get_Prof(F4),get_Prof(TM),get_oHP(NPT),get_Prof(F5)");
+	loadParam("get_Prof(ID),get_Prof(NAME),get_Prof(DATE),get_Prof(NOTE),get_Prof(ENABLE),get_Prof(NUM),get_Prof(PN),get_Prof(TS),get_Prof(TE),get_Prof(F2),get_Prof(F3),get_Prof(F4),get_Prof(TM),get_oHP(NPT),get_Prof(F5),get_Prof(F6)");
 	updateParam("get_Prof(SE),get_Prof(ST)");
 };
 function loadParam_after(paramid) {
@@ -76,8 +76,8 @@ function erase_Profile(p) {
 		</tr>
 		<tr>
 			<td>Переключаться на другой профиль по Времени</td>
-			<td>
-				<input type="checkbox" id="get_prof-f3" onchange="setParam('get_Prof(F3)');">
+			<td nowrap>
+				<input type="checkbox" id="get_prof-f3" onchange="setParam('get_Prof(F3)');"> Только в останове <input type="checkbox" id="get_prof-f6" onchange="setParam('get_Prof(F6)');">
 			</td>
 		</tr>
 		<tr>
